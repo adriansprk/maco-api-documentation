@@ -31,7 +31,7 @@ fi
 echo "OpenAPI-Datei erfolgreich heruntergeladen."
 
 # Funktion zum Erstellen und Minifizieren von OpenAPI JSON
-build_and_minify_openapi() {
+build_and_format_openapi() {
   local input_yaml=$1
   local output_filename=$2
 
@@ -39,18 +39,18 @@ build_and_minify_openapi() {
   npx @redocly/openapi-cli bundle "$input_yaml" -o "${OUTPUT_DIR}/${output_filename}.yaml"
   npx @redocly/openapi-cli bundle "$input_yaml" --ext json -f -o "${OUTPUT_DIR}/${output_filename}.json"  
   # Minifizieren von OpenAPI JSON
-  jq -c . "${OUTPUT_DIR}/${output_filename}.json" > "${OUTPUT_DIR}/${output_filename}.min.json"
+  jq . "${OUTPUT_DIR}/${output_filename}.json" > "${OUTPUT_DIR}/${output_filename}.min.json"
 
   # Entfernen der ursprünglichen OpenAPI JSON
   #rm "${OUTPUT_DIR}/${output_filename}.json"
 }
 
 # Verarbeiten jeder YAML-Datei
-build_and_minify_openapi "$MACOAPP_SCHREIBEN_YAML" "macoapp-schreiben"
-build_and_minify_openapi "$MACOAPP_TRIGGER_YAML" "macoapp-trigger"
-build_and_minify_openapi "$MACOAPP_LESEN_YAML" "macoapp-lesen"
-build_and_minify_openapi "$MALOIDENT_OPENAPI_YAML" "maloident-macoapp"
-build_and_minify_openapi "$MALOIDENT_NB_YAML" "maloident-netzbetreiber"
-build_and_minify_openapi "$MALOIDENT_LF_YAML" "maloident-lieferant"
-build_and_minify_openapi "$MACOAPP_TRIGGER_YAML" "events-openapi"
-build_and_minify_openapi "$MACOAPP_LESEN_YAML" "bo4e-openapi"
+build_and_format_openapi "$MACOAPP_SCHREIBEN_YAML" "macoapp-schreiben"
+build_and_format_openapi "$MACOAPP_TRIGGER_YAML" "macoapp-trigger"
+build_and_format_openapi "$MACOAPP_LESEN_YAML" "macoapp-lesen"
+build_and_format_openapi "$MALOIDENT_OPENAPI_YAML" "maloident-macoapp"
+build_and_format_openapi "$MALOIDENT_NB_YAML" "maloident-netzbetreiber"
+build_and_format_openapi "$MALOIDENT_LF_YAML" "maloident-lieferant"
+build_and_format_openapi "$MACOAPP_TRIGGER_YAML" "events-openapi"
+build_and_format_openapi "$MACOAPP_LESEN_YAML" "bo4e-openapi"

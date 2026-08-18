@@ -1,0 +1,55 @@
+description: >
+  START_GESCHAEFTSDATENANFRAGE - Geschäftsdatenanfrage zu Stammdaten (ORDERS).
+  LF an NB: Prüfi 17132 (Strom, MaLo/MeLo). MSB an NB: Prüfi 17126 (Gas, MeLo).
+type: object
+properties:
+  stammdaten:
+    type: object
+    description: >
+      Informationscontainer für Stammdaten, die zur Identifizierung genutzt werden
+    properties:
+      MARKTLOKATION:
+        type: array
+        items:
+          $ref: "#/components/schemas/Marktlokation"
+      MESSLOKATION:
+        type: array
+        items:
+          $ref: "#/components/schemas/Messlokation"
+      ANFRAGE:
+        type: array
+        items:
+          $ref: "#/components/schemas/Anfrage"
+        minItems: 1
+    required:
+      - ANFRAGE
+  transaktionsdaten:
+    type: object
+    $ref: "#/components/schemas/Transaktionsdaten"
+    required:
+      - pruefidentifikator
+      - sparte
+      - absender
+      - empfaenger
+  zusatzdaten:
+    type: object
+    description: >
+      Informationscontainer zur Identifikation des Prozesses
+    properties:
+      prozessId:
+        type: string
+        example: "00505688-E4A2-1EDF-A0C2-C81842E2515E"
+        description: Id des Dokuments / Beleges im Backend. Wird genutzt um die Antwort zuzuordnen.
+      eventname:
+        type: string
+        example: "START_GESCHAEFTSDATENANFRAGE"
+        description: Name des Events
+        enum:
+          - START_GESCHAEFTSDATENANFRAGE
+    required:
+      - prozessId
+      - eventname
+required:
+  - stammdaten
+  - transaktionsdaten
+  - zusatzdaten

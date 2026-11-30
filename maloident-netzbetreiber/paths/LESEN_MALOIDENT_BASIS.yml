@@ -21,11 +21,11 @@ post:
     '200':
       content:
         application/json:
+          examples:
+            LESEN_MALOIDENT_BASIS:
+              $ref: '../components/examples/LESEN_MALOIDENT_BASIS.yml'
           schema:
             $ref: '../components/schemas/LESEN_MALOIDENT_BASIS.yml'
-        examples:
-          LESEN_MALOIDENT_BASIS:
-            $ref: '../components/examples/LESEN_MALOIDENT_BASIS.yml'            
       description: Erfolg | Success
     "400":
       content:

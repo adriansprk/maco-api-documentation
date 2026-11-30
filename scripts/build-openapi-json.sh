@@ -36,8 +36,8 @@ build_and_format_openapi() {
   local output_filename=$2
 
   # Erstellen von OpenAPI JSON
-  npx @redocly/openapi-cli bundle "$input_yaml" -o "${OUTPUT_DIR}/${output_filename}.yaml"
-  npx @redocly/openapi-cli bundle "$input_yaml" --ext json -f -o "${OUTPUT_DIR}/${output_filename}.json"  
+  npx @redocly/cli@1.34.2 bundle "$input_yaml" -o "${OUTPUT_DIR}/${output_filename}.yaml"
+  npx @redocly/cli@1.34.2 bundle "$input_yaml" --ext json -f -o "${OUTPUT_DIR}/${output_filename}.json"  
   # Minifizieren von OpenAPI JSON
   jq . "${OUTPUT_DIR}/${output_filename}.json" > "${OUTPUT_DIR}/${output_filename}.min.json"
 
